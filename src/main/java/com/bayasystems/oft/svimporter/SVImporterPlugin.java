@@ -8,10 +8,19 @@ import org.itsallcode.openfasttrace.api.importer.input.InputFile;
 
 import com.bayasystems.oft.svimporter.util.SVConstants;
 
-public class SVImporterPlugin extends ImporterFactory {
+public class SVImporterPlugin extends AbstractImporterFactory {
+
+    // OFT's tag importer also claims .sv, .v and .inc since 4.2.2; the lowest priority value wins,
+    // so this must stay below TagImporterFactory's 10000 or SV tags lose their covered-name ids.
+    static final int PRIORITY = 1000;
 
     private static final Logger LOG = Logger
             .getLogger(SVImporterPlugin.class.getName());
+
+    @Override
+    public int getPriority() {
+        return PRIORITY;
+    }
 
     @Override
     public boolean supportsFile(InputFile file) {
